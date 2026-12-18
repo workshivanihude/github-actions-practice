@@ -6,7 +6,30 @@ on:
   push:
 
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout code
+        uses: action/checkout@v7
+
+      - name: setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+        with:
+          eslint: true
+          pretter: true
+      
   build-and-push:
+    needs: code-lint
     runs-on: ubuntu-latest
 
     steps:
