@@ -1,5 +1,6 @@
 #we are using this code to check linters
 from flask import Flask, render_template
+
 app = Flask(__name__)
 
 @app.route('/')
