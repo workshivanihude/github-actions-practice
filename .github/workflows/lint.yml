@@ -15,6 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: set up python
+        uses: actions/setup-pyton@v5
+        with:
+          python-version: '3.14'
+        
       - name: install linter
         run: pip install ruff
 
