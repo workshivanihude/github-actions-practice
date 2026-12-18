@@ -3,7 +3,7 @@ name: Hello
 
 # on tells when the workflow should run 
 on:
-  workflow_dipatch: 
+  workflow_dispatch:
 
 #job tells what the workflow should do
 jobs:
