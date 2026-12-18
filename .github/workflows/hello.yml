@@ -1,0 +1,18 @@
+# workflow
+name: Hello
+
+# on tells when the workflow should run 
+on:
+  workflow_dipatch: 
+
+#job tells what the workflow should do
+jobs:
+  #first job
+  say-hello:
+    #creates ephermal container with ubuntu running
+    #this container has name and run have cmd 
+    runs-on: ubuntu-latest
+    steps:
+      - name: say hello to everyone
+        run: echo "Hello friends"
+        
